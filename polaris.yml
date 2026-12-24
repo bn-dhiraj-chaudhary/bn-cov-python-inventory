@@ -1,0 +1,21 @@
+version: "1"
+project:
+  name: bn-cov-python-inventory
+  branch: main
+  revision:
+    name: main
+serverUrl: https://csprod.polaris.synopsys.com
+capture:
+  fileSystem:
+    python:
+      files:
+        - excludeRegex: (\.venv|__pycache__|\.git)
+analyze:
+  mode: central
+  coverity:
+    cov-analyze:
+      - "--webapp-security"
+      - "--security"
+install:
+  coverity:
+    version: default

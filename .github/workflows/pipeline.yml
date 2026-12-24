@@ -1,0 +1,37 @@
+name: COP / Polaris Scan Pipeline (Python)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Scan target'
+        required: true
+        default: 'cop'
+        type: choice
+        options:
+          - cop
+          - polaris
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Polaris SAST + SCA
+        uses: blackduck-inc/black-duck-security-scan@v2
+        with:
+          polaris_server_url: ${{ vars.POLARIS_SERVER_URL }}
+          polaris_access_token: ${{ secrets.POLARIS_ACCESS_TOKEN }}
+          polaris_assessment_types: 'SAST,SCA'
+          polaris_application_name: 'bn-cov-python-inventory-app'
+          polaris_project_name: 'bn-cov-python-inventory'
