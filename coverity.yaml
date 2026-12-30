@@ -1,0 +1,7 @@
+capture:
+  files:
+    exclude-regex: '(\.venv|__pycache__|\.git)'
+analyze:
+  cov-analyze-args:
+    - '--webapp-security'
+    - '--security'
